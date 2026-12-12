@@ -5,3 +5,4 @@
 __pycache__/
 .env
 *.tfvars
+ansible/inventory.ini
