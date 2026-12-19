@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return f"Hello from DevOps Project 1! Host: {socket.gethostname()}"
+    return f"Hello from DevOps Project 1! -v2 Host: {socket.gethostname()}"
 
 @app.route("/health")
 def health():
