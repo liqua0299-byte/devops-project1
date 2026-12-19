@@ -38,11 +38,11 @@ resource "aws_security_group" "web" {
   vpc_id = aws_vpc.main.id
 
   ingress {
-    description = "SSH from my IP"
+    description = "SSH"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = [var.my_ip_cidr]
+    cidr_blocks = var.open_ssh_for_pipeline ? ["0.0.0.0/0"] : [var.my_ip_cidr]
   }
 
   ingress {

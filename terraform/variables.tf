@@ -22,3 +22,9 @@ variable "public_key_path" {
   type    = string
   default = "~/.ssh/devops-key.pub"
 }
+
+variable "open_ssh_for_pipeline" {
+  type        = bool
+  default     = true
+  description = "Allow SSH from anywhere so GitHub Actions can deploy"
+}
