@@ -118,6 +118,8 @@ resource "aws_instance" "web" {
   subnet_id              = aws_subnet.public.id
   vpc_security_group_ids = [aws_security_group.web.id]
   key_name               = aws_key_pair.deploy.key_name
+  user_data              = file("${path.module}/user_data.sh")
+  user_data_replace_on_change = true
   iam_instance_profile   = aws_iam_instance_profile.ec2.name
 
   root_block_device {
@@ -129,4 +131,10 @@ resource "aws_instance" "web" {
   }
 
   tags = { Name = "${var.project_name}-web" }
+}
+resource "aws_eip" "web" {
+  instance   = aws_instance.web.id
+  domain     = "vpc"
+  depends_on = [aws_internet_gateway.igw]
+  tags       = { Name = "${var.project_name}-eip" }
 }
