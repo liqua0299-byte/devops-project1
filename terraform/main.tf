@@ -124,6 +124,9 @@ resource "aws_instance" "web" {
     volume_size = 15
     volume_type = "gp3"
   }
+    lifecycle {
+    ignore_changes = [ami]
+  }
 
   tags = { Name = "${var.project_name}-web" }
 }
